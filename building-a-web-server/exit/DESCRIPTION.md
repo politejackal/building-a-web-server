@@ -17,11 +17,9 @@ Understanding how to cleanly exit a program is crucial because it ensures your p
 Your habit should be to go to the website [https://syscall.sh/x64/](https://syscall.sh/x64/) and find the syscall number for whatever syscall you want to make.
 You might already know the syscall number for `exit`, but it's very important that you know how to find it.
 
-![The syscall.sh x64 table, with the NR column highlighted](https://raw.githubusercontent.com/politejackal/building-a-web-server/main/building-a-web-server/exit/images/syscall-table.png)
+![Searching syscall.sh for exit: NR is 60, and int error_code goes in ARG0 (rdi)](https://raw.githubusercontent.com/politejackal/building-a-web-server/main/building-a-web-server/exit/images/exit-lookup.png)
 
 So you search for the syscall you want, here, `exit`, and you look under the **NR** column.
 It stands for number, and you can ignore the HEX value, as the number is enough for us for now.
 However, do make sure to notice the `int error_code`, which stands for the exit code, just written the programmer's way.
 It also indicates the register it goes into.
-
-![Searching syscall.sh for exit: NR is 60, and int error_code goes in ARG0 (rdi)](https://raw.githubusercontent.com/politejackal/building-a-web-server/main/building-a-web-server/exit/images/exit-lookup.png)
