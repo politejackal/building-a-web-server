@@ -5,7 +5,7 @@ Now what is strace?
 
 Yes, half of the output of the previous challenge was just strace.
 The part under `===== Trace: Parent Process =====` is everything of the strace (the `[✓]` and `[?]` marks in front of each line are added by the checker).
-Everything else is the checker's output: the welcome text at the top, the `===== Expected: Parent Process =====` list, and the part under `===== Result =====`.
+Everything else is the checker's output, like the `===== Expected: Parent Process =====` list.
 
 Let's look at your program's strace from before:
 
