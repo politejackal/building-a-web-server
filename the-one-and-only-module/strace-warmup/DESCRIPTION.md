@@ -1,10 +1,11 @@
 Good job on getting that flag.
 Now it's important to be able to understand what `strace` is saying.
-Yes, half of the output of the previous challenge was just strace.
-The part from `===== Expected: Parent Process =====` till `===== Result =====` is everything of the strace.
-The part above `===== Expected: Parent Process =====` and the part under `===== Result =====` is our output.
 Now what is strace?
-`strace` is really straightforward: it just says the syscalls we made, and the arguments passed to them, in C style.
+`strace` is really straightforward: it just says the syscalls we made, the arguments passed to them, in C style, and what each one returned (the part after the `=`).
+
+Yes, half of the output of the previous challenge was just strace.
+The part under `===== Trace: Parent Process =====` is everything of the strace (the `[✓]` and `[?]` marks in front of each line are added by the checker).
+Everything else is the checker's output: the welcome text at the top, the `===== Expected: Parent Process =====` list, and the part under `===== Result =====`.
 
 Let's look at your program's strace from before:
 
@@ -29,7 +30,7 @@ execve("/proc/self/fd/3", ["/proc/self/fd/3"], 0x7faeaa433a60 /* 0 vars */) = 0
 ```
 
 This just means your program got started.
-`execve` is the syscall that runs a program: first the path of the program, then the list of arguments it was given, then its environment variables (here there are `0` of them).
+`execve` is the syscall that runs a program: first the path of the program (it looks weird because the checker runs a copy of your program, not the file itself), then the list of arguments it was given, then its environment variables (here there are `0` of them).
 The `= 0` means it worked.
 You didn't write this one; it's how your program got launched in the first place.
 
