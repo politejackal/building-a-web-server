@@ -2,6 +2,6 @@ id: building-a-web-server
 name: Building a Web Server (But It Makes Sense)
 award:
   emoji: 🔥
-image: pwncollege/challenge-simple
+image: pwncollege/challenge-legacy:latest
 modules:
   - id: the-one-and-only-module
