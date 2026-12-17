@@ -3,5 +3,5 @@ privileged: true
 challenges:
   - id: exit
     name: Exit
-  - id: strace-warmup
-    name: Strace Warmup
+  - id: strace-detective
+    name: Strace Detective
