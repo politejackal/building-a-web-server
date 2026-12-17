@@ -4,7 +4,6 @@ Here's a recap from before:
 2. `rdi` stores the first argument you pass into a function, if it accepts arguments.
 3. `rsi` is the register which stores the second argument.
 4. `rdx` is the register which stores the third argument.
-5. There are more out there. It's as easy as farting to search and know more registers for your use whenever needed, but let's keep it simple for this module.
 
 > **Note:** If the syscall doesn't accept any of these 3 arguments, any garbage value in them is fine, as the kernel wouldn't bother looking at them at all.
 
