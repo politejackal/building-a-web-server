@@ -1,2 +1,5 @@
 name: Building a Web Server (But It Makes Sense)
-challenges: []
+privileged: true
+challenges:
+  - id: exit
+    name: Exit
