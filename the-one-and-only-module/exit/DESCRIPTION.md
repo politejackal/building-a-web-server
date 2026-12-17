@@ -23,3 +23,4 @@ So you search for the syscall you want, here, `exit`, and you look under the **N
 It stands for number (I don't know why they didn't just name it "No." for number), and you can ignore the HEX value, as the number is enough for us for now.
 However, do make sure to notice the `int error_code`, which stands for the exit code, just written the programmer's way.
 It also indicates the register it goes into.
+Later in the module there will be more arguments, and you should know how to read them, but don't worry, I will guide you!
