@@ -13,16 +13,34 @@ import tempfile
 FLAG = pathlib.Path("/flag")
 
 
-def target_status():
-    # Every hacker gets their own exit status (1-255), stable across runs.
+# Simple syscalls that take no arguments and always return the same thing.
+SYSCALLS = {
+    "getuid": lambda: os.getuid(),
+    "getgid": lambda: os.getgid(),
+    "geteuid": lambda: os.getuid(),  # the program runs as you, not as root
+    "getegid": lambda: os.getgid(),
+    "sched_yield": lambda: 0,
+}
+
+
+def target():
+    # Every hacker gets their own syscall and exit status, stable across runs.
     digest = hashlib.sha256(b"strace-warmup:" + FLAG.read_bytes()).digest()
-    return 1 + int.from_bytes(digest[:4], "big") % 255
+    names = sorted(SYSCALLS)
+    name = names[int.from_bytes(digest[:4], "big") % len(names)]
+    status = 1 + int.from_bytes(digest[4:8], "big") % 255
+    return name, status
 
 
-def show_target(status):
+def strace_line(call, result):
+    return f"{call}{' ' * max(1, 40 - len(call))}= {result}"
+
+
+def show_target(name, status):
     print("===== Target Trace =====")
     print('execve("./server", ["./server"], 0x7ffd5ac2b3e0 /* 0 vars */) = 0')
-    print(f"exit({status}){' ' * (34 - len(str(status)))}= ?")
+    print(strace_line(f"{name}()", SYSCALLS[name]()))
+    print(strace_line(f"exit({status})", "?"))
     print(f"+++ exited with {status} +++")
     print()
 
@@ -59,12 +77,12 @@ def trace(program):
 
 
 def main():
-    status = target_status()
+    name, status = target()
 
     print("===== Welcome to Building a Web Server! =====")
     print("In this challenge you will write a program whose strace matches the trace below.")
     print()
-    show_target(status)
+    show_target(name, status)
 
     if len(sys.argv) != 2:
         print(f"Usage: `{sys.argv[0]} <path_to_your_program>`")
@@ -79,38 +97,42 @@ def main():
 
     print("===== Expected =====")
     print("[ ] execve(<execve_args>) = 0")
+    print(f"[ ] {name}() = <anything>")
     print(f"[ ] exit({status}) = ?")
     print()
+
+    # (label shown when missing, regex for the line, check on the match or None)
+    expected = [
+        ("execve(<execve_args>) = 0", r"^execve\(.*\)\s*=\s*0$", None),
+        (f"{name}() = <anything>", rf"^{name}\(\)\s*=\s*.*$", None),
+        (f"exit({status}) = ?", r"^exit\((-?\d+)\)\s*=\s*\?$",
+         lambda m: None if int(m.group(1)) == status
+         else f"exit was called with {m.group(1)}, but the target trace uses {status}"),
+    ]
 
     print("===== Trace =====")
     errors = []
     if timed_out:
         errors.append("Your program took too long; it never exited")
-    lines = result.strip().splitlines()
-
-    expected = ["execve", "exit"]
-    for line in lines:
+    for line in result.strip().splitlines():
         mark = "[?]"
-        if expected and expected[0] == "execve" and re.match(r"^execve\(.*\)\s*=\s*0$", line):
-            mark = "[✓]"
-            expected.pop(0)
-        elif expected and expected[0] == "exit":
-            match = re.match(r"^exit\((-?\d+)\)\s*=\s*\?$", line)
+        if expected:
+            label, pattern, check = expected[0]
+            match = re.match(pattern, line)
             if match:
                 expected.pop(0)
-                if int(match.group(1)) == status:
-                    mark = "[✓]"
-                else:
+                problem = check(match) if check else None
+                if problem:
                     mark = "[x]"
-                    errors.append(f"exit was called with {match.group(1)}, but the target trace uses {status}")
+                    errors.append(problem)
+                else:
+                    mark = "[✓]"
         print(mark, line)
     print()
 
-    for missing in ([] if timed_out else expected):
-        if missing == "exit":
-            errors.append(f"Missing `exit({status}) = ?`")
-        else:
-            errors.append("Missing `execve(<execve_args>) = 0`")
+    if not timed_out:
+        for label, _, _ in expected:
+            errors.append(f"Missing `{label}`")
 
     print("===== Result =====")
     if errors:
