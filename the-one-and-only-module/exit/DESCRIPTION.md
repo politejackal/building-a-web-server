@@ -20,6 +20,6 @@ You might already know the syscall number for `exit`, but it's very important th
 ![Searching syscall.sh for exit: NR is 60, and int error_code goes in ARG0 (rdi)](https://raw.githubusercontent.com/politejackal/building-a-web-server/main/the-one-and-only-module/exit/images/exit-lookup.png)
 
 So you search for the syscall you want, here, `exit`, and you look under the **NR** column.
-It stands for number, and you can ignore the HEX value, as the number is enough for us for now.
+It stands for number (I don't know why they didn't just name it "No." for number), and you can ignore the HEX value, as the number is enough for us for now.
 However, do make sure to notice the `int error_code`, which stands for the exit code, just written the programmer's way.
 It also indicates the register it goes into.
