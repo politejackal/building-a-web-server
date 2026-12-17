@@ -4,4 +4,4 @@ award:
   emoji: 🔥
 image: pwncollege/challenge-simple
 modules:
-  - id: building-a-web-server
+  - id: the-one-and-only-module
