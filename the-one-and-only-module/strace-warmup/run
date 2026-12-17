@@ -54,7 +54,11 @@ def trace(program):
         drop = {}
         if os.geteuid() != uid:
             # Never run the hacker's program as root.
-            drop = dict(user=uid, group=gid, extra_groups=[])
+            def drop_privileges():
+                os.setgroups([])
+                os.setresgid(gid, gid, gid)
+                os.setresuid(uid, uid, uid)
+            drop = dict(preexec_fn=drop_privileges)
         proc = subprocess.Popen(
             ["/usr/bin/strace", "-o", str(log), "-s", "512", "--", str(program)],
             env={},
