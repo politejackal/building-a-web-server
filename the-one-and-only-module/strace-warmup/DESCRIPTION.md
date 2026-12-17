@@ -3,7 +3,8 @@ Now it's important to be able to understand what `strace` is saying.
 Yes, half of the output of the previous challenge was just strace.
 The part from `===== Expected: Parent Process =====` till `===== Result =====` is everything of the strace.
 The part above `===== Expected: Parent Process =====` and the part under `===== Result =====` is our output.
-Now strace is really straightforward: it just says the syscalls we made, and the arguments passed to them, in C style.
+Now what is strace?
+`strace` is really straightforward: it just says the syscalls we made, and the arguments passed to them, in C style.
 
 Let's look at your program's strace from before:
 
