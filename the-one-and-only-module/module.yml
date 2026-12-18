@@ -7,3 +7,5 @@ challenges:
     name: Strace Recap
   - id: socket
     name: Socket
+  - id: bind
+    name: Bind
