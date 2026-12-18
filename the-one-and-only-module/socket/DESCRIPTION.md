@@ -11,3 +11,13 @@ When you make that first `socket` syscall, the kernel only needs to know what ki
 When the syscall succeeds, the kernel hands you back a single number—always in `rax`—called a file descriptor.
 Think of it like a sticky-note label on the device itself (such as "Phone #3"), not a SIM card or a dialable phone number.
 It's simply the internal ID your program uses to refer to this specific socket in future syscalls.
+
+> **NOTE:** Looking through the documentation, you'll notice the arguments of the system calls are listed as names in all capitals.
+> For instance, we may wish to call `socket(AF_INET, SOCK_STREAM, 0)`, but we cannot simply perform `mov rdi, AF_INET`: `AF_INET` is simply not a concept at the assembly level.
+> We need to find the integer which corresponds to `AF_INET`.
+> These numbers are not even found in the man pages, but these numbers do exist on your machine.
+> Check out the `/usr/include` directory.
+> All the system's general-use include files for C programming are placed here.
+> (For those who have written C, think of any header files you've included in your code, like `#include <stdio.h>`. All those functions and constants are defined somewhere here.)
+> Since C is compiled to assembly, these numbers are present somewhere in this directory.
+> Rather than manually searching, you can [grep](https://pwn.college/linux-luminarium/commands/) for them.
