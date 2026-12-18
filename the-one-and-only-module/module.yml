@@ -5,3 +5,5 @@ challenges:
     name: Exit
   - id: strace-recap
     name: Strace Recap
+  - id: socket
+    name: Socket

@@ -1,4 +1,4 @@
-The challenge checker (exit/run) is copied unmodified from https://github.com/pwncollege/computing-101 (building-a-web-server/run).
+The challenge checker (exit/run, socket/run) is copied unmodified from https://github.com/pwncollege/computing-101 (building-a-web-server/run).
 
 BSD 2-Clause License
 
